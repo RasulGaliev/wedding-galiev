@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Расул & Эльвина — Свадьба 18 июля</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --dark: #1a1a1a;
+      --cream: #faf7f2;
+      --text: #3a3228;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/after-proposal.jpg') center/cover no-repeat;
+      filter: brightness(0.45);
+      transform: scale(1.05);
+      transition: transform 8s ease-out;
+    }
+
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.55) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .hero-label {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.3s forwards;
+    }
+
+    .hero-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      color: #fff;
+      line-height: 1.05;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+
+    .hero-names .amp {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 0.75em;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .hero-surname {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      animation: fadeUp 1s 0.9s forwards;
+    }
+
+    .hero-date {
+      margin-top: 2.5rem;
+      color: #fff;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      opacity: 0;
+      animation: fadeUp 1s 2s forwards;
+    }
+
+    .scroll-hint span {
+      display: block;
+      width: 1px;
+      height: 50px;
+      background: var(--gold);
+      margin: 0 auto;
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto 3rem;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.4;
+    }
+
+    .divider-icon {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    /* ── SECTION ── */
+    section {
+      padding: 6rem 1.5rem;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      color: var(--dark);
+    }
+
+    p.lead {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #5a5040;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .photo-grid .wide {
+      grid-column: span 2;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      filter: brightness(0.95);
+      transition: filter 0.4s, transform 0.4s;
+    }
+
+    .photo-grid img:hover {
+      filter: brightness(1.05);
+      transform: scale(1.01);
+    }
+
+    /* ── DETAILS ── */
+    .details-section {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .details-section h2 { color: #fff; }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 3rem;
+      max-width: 760px;
+      margin: 3rem auto 0;
+      text-align: center;
+    }
+
+    .detail-item .icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .detail-item .detail-title {
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-item .detail-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      line-height: 1.4;
+    }
+
+    .detail-item .detail-sub {
+      font-size: 0.9rem;
+      color: #aaa;
+      margin-top: 0.3rem;
+    }
+
+    /* ── MAP BUTTON ── */
+    .map-btn {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.85rem 2.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s, color 0.3s;
+      border-radius: 1px;
+    }
+
+    .map-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: url('assets/bw-photo.jpg') center/cover no-repeat fixed;
+      position: relative;
+      padding: 7rem 1.5rem;
+    }
+
+    .countdown-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 8, 5, 0.72);
+    }
+
+    .countdown-section .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .countdown-section h2 {
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .countdown-section .section-label {
+      color: var(--gold-light);
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .countdown-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5rem);
+      color: #fff;
+      line-height: 1;
+      display: block;
+      position: relative;
+    }
+
+    .countdown-number::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0.6rem auto 0;
+    }
+
+    .countdown-label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 0.8rem;
+    }
+
+    .countdown-separator {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      align-self: center;
+      margin-top: -1.5rem;
+      opacity: 0.6;
+    }
+
+    .countdown-done {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-names {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: #666;
+      letter-spacing: 0.15em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(0); transform-origin: top; }
+      50%       { transform: scaleY(1); transform-origin: top; }
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── DRESSCODE PALETTE ── */
+    .dresscode-palette {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .dresscode-palette span {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .photo-grid { grid-template-columns: 1fr; }
+      .photo-grid .wide { grid-column: span 1; }
+      .countdown-separator { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-label">Приглашение на свадьбу</p>
+      <h1 class="hero-names">
+        Расул
+        <span class="amp">&amp;</span>
+        Эльвина
+      </h1>
+      <p class="hero-surname">Галиевы</p>
+      <p class="hero-date">18 &nbsp;·&nbsp; 07 &nbsp;·&nbsp; 2026</p>
+    </div>
+    <div class="scroll-hint"><span></span></div>
+  </section>
+
+  <!-- STORY -->
+  <section>
+    <div class="section-inner reveal">
+      <p class="section-label">Наша история</p>
+      <h2>Мы говорим — да!</h2>
+      <div class="divider"><span class="divider-icon">♡</span></div>
+      <p class="lead">
+        С радостью приглашаем вас разделить с нами один из самых важных дней нашей жизни.
+        В этот день два сердца соединятся навсегда, а Расул и Эльвина станут семьёй Галиевых.
+      </p>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section style="padding-top: 0; padding-bottom: 6rem;">
+    <div class="photo-grid reveal">
+      <div class="wide">
+        <img src="assets/ring.jpg" alt="Надеваю кольцо" />
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="details-section">
+    <div class="section-inner reveal">
+      <p class="section-label">Детали торжества</p>
+      <h2>Когда и где</h2>
+      <div class="divider" style="--gold: #c9a96e;">
+        <span class="divider-icon">♡</span>
+      </div>
+      <div class="details-grid">
+
+        <div class="detail-item">
+          <span class="icon">📅</span>
+          <p class="detail-title">Дата</p>
+          <p class="detail-value">18 июля 2026</p>
+          <p class="detail-sub">Суббота</p>
+        </div>
+
+        <div class="detail-item">
+          <span class="icon">🕓</span>
+          <p class="detail-title">Начало</p>
+          <p class="detail-value">16:00</p>
+          <p class="detail-sub">Просим не опаздывать</p>
+        </div>
+
+        <div class="detail-item">
+          <span class="icon">📍</span>
+          <p class="detail-title">Адрес</p>
+          <p class="detail-value">г. Арск</p>
+          <p class="detail-sub">ул. Галактионова, 15</p>
+        </div>
+
+      </div>
+
+      <a class="map-btn" href="https://maps.yandex.ru/?text=Арск+Галактионова+15" target="_blank" rel="noopener">
+        Открыть карту
+      </a>
+    </div>
+  </section>
+
+  <!-- DRESSCODE -->
+  <section>
+    <div class="section-inner reveal">
+      <p class="section-label">Дресс-код</p>
+      <h2>Пастельные тона</h2>
+      <div class="divider"><span class="divider-icon">♡</span></div>
+      <p class="lead">
+        Мы будем рады, если ваш образ будет выдержан в нежных пастельных оттенках —
+        пудровых, бежевых, лавандовых, мятных или персиковых тонах.
+      </p>
+      <p class="lead" style="margin-top: 1rem;">
+        Просим дам заранее позаботиться о том, чтобы белый цвет в этот день
+        оставался только у невесты — ваше понимание для нас очень важно ♡
+      </p>
+      <div class="dresscode-palette">
+        <span style="background:#f2e4d8;" title="Пудровый"></span>
+        <span style="background:#e8dcc8;" title="Бежевый"></span>
+        <span style="background:#dce4f0;" title="Голубой"></span>
+        <span style="background:#e8dff0;" title="Лавандовый"></span>
+        <span style="background:#d8eee4;" title="Мятный"></span>
+        <span style="background:#f5ddd0;" title="Персиковый"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="section-inner">
+      <p class="section-label">До свадьбы осталось</p>
+      <h2>Ждём вас!</h2>
+      <div class="countdown" id="countdown">
+        <div class="countdown-unit">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Дней</span>
+        </div>
+        <span class="countdown-separator">·</span>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Часов</span>
+        </div>
+        <span class="countdown-separator">·</span>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Минут</span>
+        </div>
+        <span class="countdown-separator">·</span>
+        <div class="countdown-unit">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Секунд</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-names">Расул &amp; Эльвина</p>
+    <p>18 июля 2026 · г. Арск</p>
+  </footer>
+
+  <script>
+    // ── HERO parallax bg ──
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    // ── Scroll reveal ──
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Countdown ──
+    const wedding = new Date('2026-07-18T16:00:00');
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      const now = new Date();
+      const diff = wedding - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p class="countdown-done">Сегодня наш день! ♡</p>';
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('days').textContent    = pad(d);
+      document.getElementById('hours').textContent   = pad(h);
+      document.getElementById('minutes').textContent = pad(m);
+      document.getElementById('seconds').textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
